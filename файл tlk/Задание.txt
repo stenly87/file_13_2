@@ -1,0 +1,13 @@
+dialog.tlk - файл с текстом, структура представлена в файле Bioware_Aurora_TalkTable_Format, типы данных можно посмотреть в файле Bioware_Aurora_GFF_Format
+текст в файле записан с помощью кодировки win1251
+в net core эту кодировку надо добавлять через nuget System.Text.Encoding.CodePages
+в начале программы добавляем:
+Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+получаем кодировку через
+Encoding encoding = Encoding.GetEncoding("windows-1251");
+
+Простой вариант:
+ввести число в консоль и получить в ответ содержимое строки под этим индексом в файле dialog.tlk
+
+Сложный вариант:
+ввести текст в консоль и добавить этот текст в файл dialog.tlk без нарушения структуры
